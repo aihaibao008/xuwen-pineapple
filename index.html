@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>徐闻菠萝 — 中国菠萝之乡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans SC',sans-serif;color:#2c2420;background:#faf7f2;overflow-x:hidden}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#faf7f2}
+::-webkit-scrollbar-thumb{background:#d4a373;border-radius:4px}
+.hero{min-height:100vh;background:linear-gradient(135deg,#f5e6d3 0%,#fce4c8 30%,#f8d5a3 60%,#e8b86d 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 30% 50%,rgba(255,200,120,0.3) 0%,transparent 50%),radial-gradient(ellipse at 70% 50%,rgba(200,140,60,0.2) 0%,transparent 50%);animation:drifting 20s ease-in-out infinite}
+@keyframes drifting{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,20px)}}
+.hero>*{position:relative;z-index:1}
+.hero-icon{font-size:80px;margin-bottom:20px;animation:bounce 3s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.hero h1{font-family:'Noto Serif SC',serif;font-size:clamp(40px,7vw,80px);font-weight:900;background:linear-gradient(135deg,#7a4d2a,#c0763e,#e8a84c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;letter-spacing:4px}
+.hero .sub{font-size:clamp(16px,2.5vw,28px);color:#6b4a2e;font-weight:300;letter-spacing:8px;margin-bottom:30px}
+.hero .tagline{font-size:clamp(14px,1.8vw,20px);color:#8a6a4a;max-width:600px;line-height:1.8;margin-bottom:40px}
+.hero .scroll-down{color:#8a6a4a;font-size:14px;letter-spacing:2px;animation:fadeDown 2s ease-in-out infinite}
+@keyframes fadeDown{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(10px);opacity:.5}}
+nav{position:sticky;top:0;z-index:100;background:rgba(250,247,242,0.92);backdrop-filter:blur(12px);border-bottom:1px solid #e8ddd0;padding:0 20px}
+nav .inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .logo{font-family:'Noto Serif SC',serif;font-weight:700;font-size:20px;color:#7a4d2a}
+nav .links{display:flex;gap:28px}
+nav .links a{color:#5a4a3a;text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+nav .links a:hover{color:#c0763e}
+section{padding:80px 20px}
+.inner{max-width:1100px;margin:0 auto}
+.section-title{font-family:'Noto Serif SC',serif;font-size:clamp(28px,4vw,42px);font-weight:700;color:#5a3d2a;text-align:center;margin-bottom:16px}
+.section-sub{text-align:center;color:#8a7a6a;font-size:16px;max-width:600px;margin:0 auto 50px;line-height:1.8}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr;gap:30px}}
+.about-visual{aspect-ratio:1;border-radius:20px;background:linear-gradient(135deg,#f5d6a3,#dba56a,#c0763e);display:flex;align-items:center;justify-content:center;font-size:120px;box-shadow:0 20px 60px rgba(192,118,62,0.3);position:relative;overflow:hidden}
+.about-visual::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(255,255,200,0.4),transparent 60%)}
+.about-visual span{position:relative;z-index:1}
+.about-text h3{font-family:'Noto Serif SC',serif;font-size:24px;color:#5a3d2a;margin-bottom:20px}
+.about-text p{color:#5a4a3a;line-height:2;font-size:16px;margin-bottom:16px}
+.about-text .highlight{color:#c0763e;font-weight:500}
+.facts{background:#f5ede4}
+.facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.fact-card{background:white;border-radius:16px;padding:30px 24px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.04);transition:transform .3s,box-shadow .3s}
+.fact-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,0.08)}
+.fact-card .num{font-family:'Noto Serif SC',serif;font-size:36px;font-weight:900;color:#c0763e}
+.fact-card .num span{font-size:16px;font-weight:400;color:#8a7a6a}
+.fact-card .label{font-size:15px;color:#5a4a3a;margin-top:8px;line-height:1.6}
+.timeline{position:relative;padding-left:40px}
+.timeline::before{content:'';position:absolute;left:15px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#e8b86d,#d4a373,#c0763e)}
+.tl-item{position:relative;margin-bottom:40px;padding-left:20px}
+.tl-item::before{content:'';position:absolute;left:-33px;top:6px;width:14px;height:14px;border-radius:50%;background:#c0763e;border:3px solid #faf7f2;box-shadow:0 0 0 2px #c0763e}
+.tl-item .year{font-family:'Noto Serif SC',serif;font-weight:700;font-size:20px;color:#c0763e;margin-bottom:6px}
+.tl-item .desc{color:#5a4a3a;line-height:1.8;font-size:15px}
+.var-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.var-card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.04);transition:transform .3s}
+.var-card:hover{transform:translateY(-4px)}
+.var-card .var-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:80px}
+.var-card:nth-child(1) .var-img{background:linear-gradient(135deg,#fde8c8,#f5c892)}
+.var-card:nth-child(2) .var-img{background:linear-gradient(135deg,#fce4b8,#e8b86d)}
+.var-card:nth-child(3) .var-img{background:linear-gradient(135deg,#f5dbb8,#dba56a)}
+.var-card .var-body{padding:24px}
+.var-card .var-body h4{font-size:18px;font-weight:600;color:#5a3d2a;margin-bottom:8px}
+.var-card .var-body p{color:#6a5a4a;font-size:14px;line-height:1.8}
+.nutri-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.nutri-item{background:white;border-radius:12px;padding:20px;text-align:center;border:1px solid #e8ddd0;transition:border-color .2s}
+.nutri-item:hover{border-color:#d4a373}
+.nutri-item .nutri-icon{font-size:32px;margin-bottom:8px}
+.nutri-item .nutri-val{font-family:'Noto Serif SC',serif;font-size:22px;font-weight:700;color:#c0763e}
+.nutri-item .nutri-label{font-size:13px;color:#7a6a5a;margin-top:4px}
+.culture-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+@media(max-width:700px){.culture-grid{grid-template-columns:1fr}}
+.culture-card{background:white;border-radius:16px;padding:32px;box-shadow:0 4px 20px rgba(0,0,0,0.04)}
+.culture-card .icon{font-size:40px;margin-bottom:12px}
+.culture-card h4{font-size:18px;font-weight:600;color:#5a3d2a;margin-bottom:10px}
+.culture-card p{color:#6a5a4a;font-size:14px;line-height:1.8}
+footer{background:#2c2420;color:#a89888;text-align:center;padding:40px 20px;font-size:14px;line-height:2}
+footer .big{font-size:28px;margin-bottom:8px}
+footer a{color:#d4a373;text-decoration:none}
+@media(max-width:600px){nav .links{display:none}section{padding:50px 16px}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <div class="hero-icon">🍍</div>
+  <h1>徐闻菠萝</h1>
+  <p class="sub">中国菠萝之乡</p>
+  <p class="tagline">北纬20°的阳光眷顾 · 红土地的甜蜜馈赠<br>来自中国大陆最南端的一抹金黄</p>
+  <p class="scroll-down">↓ 向下探索</p>
+</section>
+
+<nav>
+  <div class="inner">
+    <span class="logo">🍍 徐闻菠萝</span>
+    <div class="links">
+      <a href="#about">产地故事</a>
+      <a href="#facts">数字菠萝</a>
+      <a href="#history">历史渊源</a>
+      <a href="#varieties">品种图鉴</a>
+      <a href="#nutrition">营养价值</a>
+      <a href="#culture">人文风情</a>
+    </div>
+  </div>
+</nav>
+
+<section id="about">
+  <div class="inner">
+    <h2 class="section-title">🏞️ 产地故事</h2>
+    <p class="section-sub">中国大陆最南端 · 雷州半岛上的黄金水果带</p>
+    <div class="about-grid">
+      <div class="about-visual"><span>🍍</span></div>
+      <div class="about-text">
+        <h3>北纬20°的自然馈赠</h3>
+        <p><span class="highlight">徐闻县</span>位于广东省湛江市，地处中国大陆最南端的雷州半岛。这里拥有典型的热带季风气候——<span class="highlight">年均温23.3°C</span>、充足日照、丰沛降雨，加上独特的红壤土，是菠萝生长的天然温室。</p>
+        <p>徐闻菠萝种植面积约<span class="highlight">35万亩</span>，年产鲜果约<span class="highlight">70万吨</span>，占中国菠萝总产量的<span class="highlight">三分之一以上</span>，是中国最大的菠萝生产基地，名副其实的"中国菠萝之乡"。</p>
+        <p>每到春季，漫山遍野的菠萝田如同一片金色海洋，空气中弥漫着清甜的果香，"菠萝的海"由此得名——这是属于徐闻的大地奇观。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="facts" id="facts">
+  <div class="inner">
+    <h2 class="section-title">📊 数字菠萝</h2>
+    <p class="section-sub">一组数据看懂徐闻菠萝的分量</p>
+    <div class="facts-grid">
+      <div class="fact-card">
+        <div class="num">35<span>万亩</span></div>
+        <div class="label">种植面积，相当于33000个足球场</div>
+      </div>
+      <div class="fact-card">
+        <div class="num">70<span>万吨</span></div>
+        <div class="label">年产量，全国每3颗菠萝就有1颗来自徐闻</div>
+      </div>
+      <div class="fact-card">
+        <div class="num">400<span>年</span></div>
+        <div class="label">菠萝在徐闻的种植历史可追溯至明代</div>
+      </div>
+      <div class="fact-card">
+        <div class="num">23.3<span>°C</span></div>
+        <div class="label">年均气温，四季如夏的热带宝地</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="history">
+  <div class="inner">
+    <h2 class="section-title">📜 历史渊源</h2>
+    <p class="section-sub">从南美远渡重洋，在红土地上生根发芽</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="year">16世纪</div>
+        <div class="desc">菠萝原产南美洲巴西、巴拉圭一带，经由葡萄牙人传入中国，最初在广东、福建沿海种植。</div>
+      </div>
+      <div class="tl-item">
+        <div class="year">1920年代</div>
+        <div class="desc">徐闻地区开始规模化种植菠萝。华侨从南洋带回优良种苗，在雷州半岛的红壤试种成功，发现此地气候土壤极为适宜。</div>
+      </div>
+      <div class="tl-item">
+        <div class="year">1980-1990年代</div>
+        <div class="desc">改革开放后，徐闻菠萝种植面积迅速扩大，"巴厘"品种成为当家品种。徐闻成为全国最大的菠萝生产基地。</div>
+      </div>
+      <div class="tl-item">
+        <div class="year">2005年</div>
+        <div class="desc">徐闻菠萝获得国家地理标志产品保护，品牌价值得到国家认可。</div>
+      </div>
+      <div class="tl-item">
+        <div class="year">2019年至今</div>
+        <div class="desc">引入金钻凤梨、甜蜜蜜菠萝等新品种，推动品种升级。电商直播让徐闻菠萝走向全国千家万户。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="facts" id="varieties">
+  <div class="inner">
+    <h2 class="section-title">🌿 品种图鉴</h2>
+    <p class="section-sub">徐闻菠萝的三大当家品种，各具风味</p>
+    <div class="var-grid">
+      <div class="var-card">
+        <div class="var-img">🍍</div>
+        <div class="var-body">
+          <h4>巴厘菠萝</h4>
+          <p>徐闻的传统当家品种，果肉金黄、纤维细腻、香味浓郁。酸甜比例恰到好处，是制作菠萝咕噜肉、菠萝炒饭的首选。果眼较深，需要削皮处理。</p>
+        </div>
+      </div>
+      <div class="var-card">
+        <div class="var-img">🥥</div>
+        <div class="var-body">
+          <h4>金钻凤梨（台农17号）</h4>
+          <p>近年引进的优质品种，果眼浅、无需刻沟，削皮即食。糖度高、酸度低、纤维细嫩，带有浓郁花香。是目前鲜食市场的明星品种。</p>
+        </div>
+      </div>
+      <div class="var-card">
+        <div class="var-img">🍍✨</div>
+        <div class="var-body">
+          <h4>甜蜜蜜菠萝（台农16号）</h4>
+          <p>又称"西瓜菠萝"，果肉呈半透明状，汁水极为丰富，口感脆爽如西瓜。甜度高达18-20度，几乎没有酸味，是怕酸人群的最佳选择。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="nutrition">
+  <div class="inner">
+    <h2 class="section-title">🥝 营养价值</h2>
+    <p class="section-sub">不只是好吃，更是天然的健康宝库</p>
+    <div class="nutri-grid">
+      <div class="nutri-item"><div class="nutri-icon">🧬</div><div class="nutri-val">16mg</div><div class="nutri-label">维生素C/100g<br>增强免疫力</div></div>
+      <div class="nutri-item"><div class="nutri-icon">🧩</div><div class="nutri-val">丰富</div><div class="nutri-label">膳食纤维<br>促进消化健康</div></div>
+      <div class="nutri-item"><div class="nutri-icon">⚡</div><div class="nutri-val">菠萝蛋白酶</div><div class="nutri-label">天然酶类<br>帮助蛋白质分解</div></div>
+      <div class="nutri-item"><div class="nutri-icon">🧱</div><div class="nutri-val">钾、锰</div><div class="nutri-label">丰富矿物质<br>维持电解质平衡</div></div>
+      <div class="nutri-item"><div class="nutri-icon">🥗</div><div class="nutri-val">低卡</div><div class="nutri-label">约50kcal/100g<br>减脂期友好水果</div></div>
+      <div class="nutri-item"><div class="nutri-icon">🧶</div><div class="nutri-val">抗氧化</div><div class="nutri-label">类黄酮化合物<br>抵抗自由基</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="facts" id="culture">
+  <div class="inner">
+    <h2 class="section-title">🏠 人文风情</h2>
+    <p class="section-sub">菠萝早已融入徐闻人的生活与记忆</p>
+    <div class="culture-grid">
+      <div class="culture-card">
+        <div class="icon">🏆</div>
+        <h4>菠萝文化旅游节</h4>
+        <p>每年4-5月菠萝成熟季，徐闻举办盛大的菠萝文化旅游节。游客可以走进菠萝田亲手采摘，品尝最新鲜的菠萝，欣赏"菠萝的海"壮丽景观，感受雷州半岛的田园诗意。</p>
+      </div>
+      <div class="culture-card">
+        <div class="icon">🍳</div>
+        <h4>舌尖上的菠萝</h4>
+        <p>在徐闻，菠萝的吃法千变万化：鲜食、菠萝饭、菠萝咕噜肉、菠萝包、菠萝酱、菠萝干、菠萝酒……当地人甚至用菠萝入菜煲汤，酸甜开胃。</p>
+      </div>
+      <div class="culture-card">
+        <div class="icon">💰</div>
+        <h4>乡村振兴的金果子</h4>
+        <p>菠萝产业是徐闻的经济支柱，带动了种植、加工、物流、旅游全产业链发展。许多农户通过菠萝种植走上了致富路，"菠萝楼""菠萝车"成为当地一道独特的风景。</p>
+      </div>
+      <div class="culture-card">
+        <div class="icon">🌍</div>
+        <h4>菠萝的海</h4>
+        <p>徐闻曲界镇是观赏菠萝田的最佳地点，起伏的丘陵上一望无际的菠萝田如同金色织锦。日出日落时分，光影在菠萝叶间流淌，被称为"广东最美的田园风光"之一。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="big">🍍</div>
+  <p>中国菠萝之乡 — <strong style="color:#d4a373">广东徐闻</strong></p>
+  <p>中国大陆最南端的甜蜜坐标 · 北纬20°的阳光味道</p>
+  <p style="margin-top:16px;font-size:12px;color:#6a5a4a">本网站仅供科普展示 — 让更多人了解徐闻菠萝的故事</p>
+</footer>
+
+</body>
+</html>
